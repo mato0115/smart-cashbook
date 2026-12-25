@@ -62,6 +62,10 @@ object CategoryClassifier {
         val text = "$merchant $extra".lowercase()
         if (CU_REGEX.containsMatchIn(text)) return "장보기"
         val compact = text.replace(Regex("\\s+"), "")
+        // ‘하이마트’처럼 ‘마트’가 들어가도 전자제품 매장은 쇼핑으로 분류한다.
+        if (listOf("하이마트", "전자랜드", "전자제품", "삼성닷컴", "애플", "apple").any { compact.contains(it) }) {
+            return "쇼핑"
+        }
         for ((category, keywords) in RULES) {
             for (keyword in keywords) {
                 val k = keyword.lowercase().replace(" ", "")

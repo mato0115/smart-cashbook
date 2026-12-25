@@ -1,0 +1,79 @@
+name: Android Build
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest --no-daemon --stacktrace
+
+      - name: Build debug APK
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Inspect APK
+        run: |
+          set -e
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          ls -lh "$APK"
+          sha256sum "$APK"
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "SDK_ROOT=$SDK_ROOT"
+          AAPT2="$(find "$SDK_ROOT/build-tools" -name aapt2 -type f | sort -V | tail -n 1)"
+          echo "AAPT2=$AAPT2"
+          "$AAPT2" dump badging "$APK" | grep -E "^(package|sdkVersion|targetSdkVersion|uses-permission|uses-feature)" || true
+          echo "--- permissions ---"
+          "$AAPT2" dump permissions "$APK" || true
+          echo "--- test results ---"
+          find app/build/test-results -name "*.xml" -maxdepth 4 -print -exec grep -H -E "<testsuite" {} \; || true
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: smart-cashbook-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 7
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-results
+          path: app/build/test-results/testDebugUnitTest/
+          retention-days: 7
+
+      - name: Publish GitHub Release
+        if: github.ref == 'refs/heads/main' && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          TAG="v1.0-build.${{ github.run_number }}"
+          cp app/build/outputs/apk/debug/app-debug.apk smart-cashbook-debug.apk
+          gh release create "$TAG" smart-cashbook-debug.apk \
+            --repo "${{ github.repository }}" \
+            --title "스마트 가계부 v1.0 (빌드 ${{ github.run_number }})" \
+            --notes "안드로이드용 스마트 가계부 디버그 APK입니다. 모든 데이터는 휴대폰 안에만 저장됩니다."

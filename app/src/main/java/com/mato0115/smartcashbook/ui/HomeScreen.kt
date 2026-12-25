@@ -16,9 +16,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Sms
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -128,8 +127,6 @@ fun HomeScreen(
                     modifier = Modifier.weight(1f).height(62.dp),
                     shape = RoundedCornerShape(18.dp)
                 ) {
-                    Icon(Icons.Filled.CameraAlt, contentDescription = null)
-                    Spacer(Modifier.width(6.dp))
                     Text("영수증 찍기")
                 }
             }
@@ -183,7 +180,7 @@ private fun SetupCard(
             Text("자동 기록을 켜 볼까요?", style = MaterialTheme.typography.titleLarge)
             if (!smsGranted) {
                 SetupRow(
-                    icon = Icons.Filled.Sms,
+                    icon = Icons.Filled.Email,
                     title = "결제 문자",
                     description = "카드 결제 문자를 읽어 장부에 자동으로 적어요.",
                     buttonLabel = "문자 허용",

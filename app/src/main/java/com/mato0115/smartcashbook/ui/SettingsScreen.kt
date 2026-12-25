@@ -105,7 +105,7 @@ fun SettingsScreen(
                         }
                         Switch(
                             checked = viewModel.autoSmsEnabled,
-                            onCheckedChange = viewModel::setAutoSmsEnabled
+                            onCheckedChange = viewModel::changeAutoSmsEnabled
                         )
                     }
                     Button(

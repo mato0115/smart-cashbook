@@ -18,8 +18,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronLeft
-import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -124,7 +124,7 @@ fun MonthSelector(
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         IconButton(onClick = onPrevious, modifier = Modifier.size(56.dp)) {
-            Icon(Icons.Filled.ChevronLeft, contentDescription = "이전 달", modifier = Modifier.size(38.dp))
+            Icon(Icons.Filled.KeyboardArrowLeft, contentDescription = "이전 달", modifier = Modifier.size(38.dp))
         }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
@@ -139,7 +139,7 @@ fun MonthSelector(
             }
         }
         IconButton(onClick = onNext, modifier = Modifier.size(56.dp)) {
-            Icon(Icons.Filled.ChevronRight, contentDescription = "다음 달", modifier = Modifier.size(38.dp))
+            Icon(Icons.Filled.KeyboardArrowRight, contentDescription = "다음 달", modifier = Modifier.size(38.dp))
         }
     }
 }

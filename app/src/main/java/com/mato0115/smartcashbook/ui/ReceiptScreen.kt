@@ -20,14 +20,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CameraAlt
-import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -105,8 +101,6 @@ fun ReceiptScreen(viewModel: MainViewModel) {
                 modifier = Modifier.weight(1f).height(64.dp),
                 shape = RoundedCornerShape(18.dp)
             ) {
-                Icon(Icons.Filled.CameraAlt, contentDescription = null)
-                Spacer(Modifier.width(6.dp))
                 Text("영수증 찍기")
             }
             OutlinedButton(
@@ -115,8 +109,6 @@ fun ReceiptScreen(viewModel: MainViewModel) {
                 modifier = Modifier.weight(1f).height(64.dp),
                 shape = RoundedCornerShape(18.dp)
             ) {
-                Icon(Icons.Filled.PhotoLibrary, contentDescription = null)
-                Spacer(Modifier.width(6.dp))
                 Text("사진 고르기")
             }
         }

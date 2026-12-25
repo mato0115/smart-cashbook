@@ -18,7 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronLeft
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -92,7 +92,7 @@ fun TransactionEditorScreen(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onCancel, modifier = Modifier.size(56.dp)) {
-                    Icon(Icons.Filled.ChevronLeft, contentDescription = "뒤로", modifier = Modifier.size(38.dp))
+                    Icon(Icons.Filled.ArrowBack, contentDescription = "뒤로", modifier = Modifier.size(34.dp))
                 }
                 Spacer(Modifier.width(4.dp))
                 Text(

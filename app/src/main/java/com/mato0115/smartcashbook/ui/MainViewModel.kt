@@ -104,7 +104,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun setAutoSmsEnabled(enabled: Boolean) {
+    fun changeAutoSmsEnabled(enabled: Boolean) {
         repository.isAutoSmsEnabled = enabled
         autoSmsEnabled = enabled
     }
