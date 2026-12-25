@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 지갑 몸통 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,38 h50 a8,8 0 0 1 8,8 v30 a8,8 0 0 1 -8,8 h-50 a8,8 0 0 1 -8,-8 v-30 a8,8 0 0 1 8,-8 z" />
+    <!-- 지갑 상단 덮개 -->
+    <path
+        android:fillColor="#D9F2E3"
+        android:pathData="M28,38 h40 a6,6 0 0 1 6,6 v6 h-54 v-4 a8,8 0 0 1 8,-8 z" />
+    <!-- 동전 -->
+    <path
+        android:fillColor="#1B6B45"
+        android:pathData="M62,56 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M58,51 h8 v2.6 h-8 z M58,56.2 h8 v2.6 h-8 z M58,61.4 h8 v2.6 h-8 z" />
+</vector>
